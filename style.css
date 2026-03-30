@@ -1,0 +1,256 @@
+:root {
+  --font-main: 'Outfit', sans-serif;
+  --panel-bg: rgba(15, 20, 30, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --accent-color: #00f0ff;
+  --text-primary: #ffffff;
+  --text-muted: #a0a5b0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background-color: #0d1117; /* Darker sky before Three.js loads */
+  font-family: var(--font-main);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#game-container {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+#ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Custom CSS Crosshair */
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  mix-blend-mode: difference; /* Ensures it's visible on bright/dark backgrounds */
+  opacity: 0.8;
+  display: none; /* Hide until we start playing */
+}
+
+.crosshair-horizontal {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: white;
+  transform: translateY(-50%);
+}
+
+.crosshair-vertical {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background-color: white;
+  transform: translateX(-50%);
+}
+
+/* Pause/Start Menu */
+#instructions {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 40px 60px;
+  border-radius: 24px;
+  text-align: center;
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: float 6s ease-in-out infinite;
+}
+
+#instructions:hover {
+  background: rgba(20, 25, 35, 0.7);
+  transform: scale(1.02);
+  border-color: rgba(255,255,255,0.2);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.game-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, #fff, var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  margin-bottom: 32px;
+  letter-spacing: 1px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  text-align: left;
+}
+
+.control-item {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.control-item span {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--accent-color);
+  font-weight: 600;
+  font-family: monospace;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* Glassmorphism Stats */
+#stats {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 10;
+}
+
+.stat-badge {
+  background: var(--panel-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  padding: 10px 16px;
+  border-radius: 50px;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.stat-icon {
+  color: var(--accent-color);
+  font-size: 1.1rem;
+}
+
+/* UI Hotbar */
+#hotbar-container {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  pointer-events: auto; /* allow clicks if needed */
+}
+
+#hotbar {
+  display: flex;
+  gap: 8px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.hotbar-slot {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.4);
+  border: 2px solid transparent;
+  position: relative;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hotbar-slot:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.hotbar-slot.active {
+  border-color: var(--accent-color);
+  background: rgba(0, 240, 255, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 240, 255, 0.2);
+}
+
+.slot-number {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.hotbar-slot.active .slot-number {
+  color: var(--accent-color);
+}
+
+/* Fake block icons using CSS */
+.block-preview {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.2), 0 2px 6px rgba(0,0,0,0.5);
+  transform: rotateX(20deg) rotateZ(45deg); /* tiny isometric faux look */
+}
+
+.grass { background: #55aa55; border: 2px solid #3c7d3c; border-bottom: 6px solid #654321; }
+.dirt { background: #654321; border: 2px solid #4a3118; border-bottom: 4px solid #4a3118; border-right: 4px solid #4a3118;}
+.stone { background: #888888; border: 2px solid #666; border-bottom: 4px solid #555; border-right: 4px solid #555;}
+.wood { background: #8b5a2b; border: 2px solid #5c3b1a; border-bottom: 4px solid #5c3b1a; border-right: 4px solid #5c3b1a;}
+.leaves { background: #228b22; border: 2px solid #165c16; border-bottom: 4px solid #165c16; border-right: 4px solid #165c16;}
+

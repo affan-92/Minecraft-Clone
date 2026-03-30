@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voxel Engine Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Game container -->
+    <div id="game-container"></div>
+    
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+      
+      <!-- Custom CSS Crosshair -->
+      <div id="crosshair">
+        <div class="crosshair-horizontal"></div>
+        <div class="crosshair-vertical"></div>
+      </div>
+
+      <div id="instructions">
+        <h1 class="game-title">VOXEL ENGINE</h1>
+        <p class="subtitle">Click anywhere to enter world</p>
+        
+        <div class="controls-grid">
+          <div class="control-item"><span>W A S D</span> Move</div>
+          <div class="control-item"><span>SPACE</span> Jump</div>
+          <div class="control-item"><span>Left Click</span> Break</div>
+          <div class="control-item"><span>Right Click</span> Place</div>
+          <div class="control-item"><span>ESC</span> Pause</div>
+        </div>
+      </div>
+      
+      <div id="hotbar-container">
+        <div id="hotbar">
+          <div class="hotbar-slot active" data-id="1"><div class="block-preview grass"></div><span class="slot-number">1</span></div>
+          <div class="hotbar-slot" data-id="2"><div class="block-preview dirt"></div><span class="slot-number">2</span></div>
+          <div class="hotbar-slot" data-id="3"><div class="block-preview stone"></div><span class="slot-number">3</span></div>
+          <div class="hotbar-slot" data-id="4"><div class="block-preview wood"></div><span class="slot-number">4</span></div>
+          <div class="hotbar-slot" data-id="5"><div class="block-preview leaves"></div><span class="slot-number">5</span></div>
+        </div>
+      </div>
+
+    </div>
+    
+    <div id="stats">
+      <div class="stat-badge">
+        <span class="stat-icon">⚡</span>
+        <span id="fps-counter">60</span> FPS
+      </div>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
